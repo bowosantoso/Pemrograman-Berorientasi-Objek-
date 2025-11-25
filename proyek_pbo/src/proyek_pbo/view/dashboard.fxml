@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="proyek_pbo.Controller.DashboardController"
+            prefHeight="600.0" prefWidth="1000.0">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #2196F3; -fx-padding: 15;">
+            <Label text="Warehouse Management System" 
+                  style="-fx-font-size: 20px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Logout" onAction="#handleLogout" style="-fx-background-color: #1565C0; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+
+<!--    <left>
+        <VBox spacing="10" style="-fx-background-color: #1976D2; -fx-padding: 10;">
+            <Button text="Dashboard" maxWidth="Infinity" 
+                    style="-fx-background-color: #1565C0; -fx-text-fill: white;"/>
+            <Button text="Manage Items" maxWidth="Infinity" onAction="#showManageItems"
+                    style="-fx-background-color: #1565C0; -fx-text-fill: white;"/>
+            <Button text="Stock History" maxWidth="Infinity" onAction="#showStockHistory"
+                    style="-fx-background-color: #1565C0; -fx-text-fill: white;"/>
+            <Button text="Reports" maxWidth="Infinity" onAction="#showReports"
+                    style="-fx-background-color: #1565C0; -fx-text-fill: white;"/>
+        </VBox>
+    </left>-->
+
+    <center>
+        <VBox spacing="20" style="-fx-padding: 20;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Search by Name or Category"/>
+                <Button text="Search" onAction="#handleSearch" 
+                        style="-fx-background-color: #1565C0; -fx-text-fill: white;"/>
+            </HBox>
+            <TableView fx:id="itemTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="ID" fx:id="idColumn"/>
+                    <TableColumn text="Name" fx:id="nameColumn"/>
+                    <TableColumn text="Category" fx:id="categoryColumn"/>
+                    <TableColumn text="Stock" fx:id="stockColumn"/>
+                    <TableColumn text="Location" fx:id="locationColumn"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Add Item" onAction="#handleAddItem" 
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+                <Button text="Edit Item" onAction="#handleEditItem" 
+                        style="-fx-background-color: #FFC107; -fx-text-fill: white;"/>
+                <Button text="Delete Item" onAction="#handleDeleteItem" 
+                        style="-fx-background-color: #F44336; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>
